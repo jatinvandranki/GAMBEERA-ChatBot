@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global dark theme */
+body {
+  background-color: #1e1e1e;
+  color: #e5e5e5;
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+}
+
+/* Buttons */
+button {
+  background-color: #2d2d2d;
+  color: #e5e5e5;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  transition: background 0.2s ease;
+}
+button:hover {
+  background-color: #3a3a3a;
+}
+
+/* Inputs */
+input, textarea {
+  background-color: #2a2a2a;
+  border: 1px solid #3a3a3a;
+  color: #e5e5e5;
+  border-radius: 6px;
+  padding: 0.5rem;
+}
+input::placeholder, textarea::placeholder {
+  color: #888;
+}
+
+/* Wrapper animation for text loops (optional) */
+@keyframes textLoop {
+  0%, 40% {
+    transform: translateY(0%);
+  }
+  50%, 90% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.loop-wrapper {
+  position: relative;
+  display: inline-block;
+  height: 1.25rem;
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.loop-inner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  animation: textLoop 3s ease-in-out infinite;
+  line-height: 1.25rem;
+}
+
+.loop-inner > .word {
+  display: block;
+  height: 1.25rem;
+}
+
+/* Optional glass style refinement */
+.glass-shadow {
+  backdrop-filter: blur(8px);
+  background: rgba(37, 37, 37, 0.8);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
